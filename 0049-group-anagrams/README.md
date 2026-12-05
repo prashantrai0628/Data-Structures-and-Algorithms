@@ -41,3 +41,53 @@
 	<li><code>0 &lt;= strs[i].length &lt;= 100</code></li>
 	<li><code>strs[i]</code> consists of lowercase English letters.</li>
 </ul>
+
+---------------------------------------------------------------------------------------------------------------------------
+
+Code on online compiler
+
+
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+
+
+
+
+
+
+
+
+
+class Main {
+
+	public static void main(String[] args) {
+        
+       String strs[] = {"eat","tea","tan","ate","nat","bat"};
+
+        HashMap<String,List<String>> map = new HashMap<>();
+
+        for ( String str:strs){
+            char ch[] = str.toCharArray();
+
+            Arrays.sort(ch);
+
+            String sorted = new String (ch);
+
+            if(map.containsKey(sorted)){
+                map.get(sorted).add(str);
+            }
+            else{
+                List<String> list = new ArrayList<>();
+
+                list.add(str);
+
+                map.put(sorted,list);
+            }
+        }
+
+        List<List<String>> ans = new ArrayList<>(map.values());
+
+        System.out.println(ans);
+    }
+}
